@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Splitter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-money-bill-wave"></i> Expense Splitter</h1>
+            <p>Add people, track purchases, and split bills easily!</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel - People Management -->
+            <div class="panel">
+                <h2><i class="fas fa-users"></i> People</h2>
+                <div class="input-group">
+                    <input type="text" id="personName" placeholder="Enter person's name">
+                    <button onclick="addPerson()"><i class="fas fa-plus"></i> Add Person</button>
+                </div>
+                
+                <div id="peopleList" class="people-list">
+                    <!-- People will be listed here -->
+                </div>
+            </div>
+
+            <!-- Middle Panel - Add Purchase -->
+            <div class="panel">
+                <h2><i class="fas fa-shopping-cart"></i> Add Purchase</h2>
+                <div class="form-group">
+                    <label for="description">Description:</label>
+                    <input type="text" id="description" placeholder="What was purchased?">
+                </div>
+                
+                <div class="form-group">
+                    <label for="amount">Amount ($):</label>
+                    <input type="number" id="amount" step="0.01" min="0" placeholder="0.00">
+                </div>
+                
+                <div class="form-group">
+                    <label for="payer">Paid by:</label>
+                    <select id="payer">
+                        <!-- Options will be added dynamically -->
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Split between:</label>
+                    <div id="splitOptions" class="checkbox-group">
+                        <!-- Checkboxes will be added dynamically -->
+                    </div>
+                </div>
+                
+                <button onclick="addPurchase()" class="btn-add-purchase">
+                    <i class="fas fa-cash-register"></i> Add Purchase
+                </button>
+            </div>
+
+            <!-- Right Panel - Purchases & Summary -->
+            <div class="panel">
+                <h2><i class="fas fa-receipt"></i> Purchases</h2>
+                <div id="purchasesList" class="purchases-list">
+                    <!-- Purchases will be listed here -->
+                </div>
+                
+                <div class="summary">
+                    <h3><i class="fas fa-chart-pie"></i> Summary</h3>
+                    <div id="balanceSummary">
+                        <!-- Balance summary will be shown here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+    <p>Expense Splitter v1.0 | Data is automatically saved in your browser</p>
+    
+    <div class="footer-buttons">
+        <button onclick="exportData()" style="background: #2ecc71;">
+            <i class="fas fa-download"></i> Export Data
+        </button>
+        
+        <button onclick="importData()" style="background: #3498db;">
+            <i class="fas fa-upload"></i> Import Data
+        </button>
+        
+        
+        <button onclick="showStats()" style="background: #f39c12;">
+            <i class="fas fa-chart-bar"></i> Show Stats
+        </button>
+        
+        <button onclick="clearAllData()" style="background: #e74c3c;">
+            <i class="fas fa-trash-alt"></i> Clear All
+        </button>
+    </div>
+</footer>
+</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
